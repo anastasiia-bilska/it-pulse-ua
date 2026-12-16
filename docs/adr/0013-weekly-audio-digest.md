@@ -55,7 +55,8 @@ its credibility.
   lifts the limit, and the script length goes back to 1.5 to 2 minutes.
 - **Tracing:** the script generation is a Langfuse generation (ADR 0010), tagged `digest`.
 - **Alerting:** a separate healthchecks.io check `it-pulse-digest` (`HEALTHCHECK_DIGEST_URL`) with
-  a weekly period.
+  a weekly period. A run that publishes no episode also fails the workflow (added 2026-12-16, after
+  W50 was lost to a Gemini quota stop while the run stayed green).
 - **Attribution:** the player credits ElevenLabs as the voice. The free plan has no commercial
   licence; this is a non-commercial portfolio project.
 

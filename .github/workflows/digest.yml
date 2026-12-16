@@ -72,6 +72,13 @@ jobs:
             dist/digest/digest-uk.mp3 dist/digest/digest-en.mp3 dist/digest/digest.json \
             --title "IT Pulse UA — ${{ steps.week.outputs.week }}" \
             --notes-file dist/digest/notes.md --latest
+      # The digest reports a lost week (quota, rejected script) to healthchecks and exits 0; the run
+      # goes red too, so the Actions list never shows a week without an episode as a success.
+      - name: Fail without an episode
+        if: steps.week.outputs.exists != 'true' && !inputs.dry_run && hashFiles('dist/digest/digest.json') == ''
+        run: |
+          echo "::error::no episode for ${{ steps.week.outputs.week }}, see PROBLEM above"
+          exit 1
       - name: Keep the rehearsal
         if: inputs.dry_run && hashFiles('dist/digest/rehearsal.json') != ''
         uses: actions/upload-artifact@v4
