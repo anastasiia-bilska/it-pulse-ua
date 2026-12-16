@@ -23,7 +23,8 @@ const WORKFLOWS_URL =
 /** Each cron in wrangler.toml and the workflow it starts. Keep the two in sync. */
 export const WORKFLOW_BY_CRON: Record<string, string> = {
   '17 */2 * * *': 'collect.yml', // the collector, every 2 hours
-  '5 8 * * 1': 'digest.yml', // the weekly digest, Mondays after the Gemini quota resets (ADR 0013)
+  // MON, not 1: Cloudflare counts days of the week from Sunday = 1, unlike GitHub's cron.
+  '5 8 * * MON': 'digest.yml', // the weekly digest, Mondays after the Gemini quota resets (ADR 0013)
 };
 
 const worker = {

@@ -7,4 +7,4 @@ workers_dev = false
 
 [triggers]
 # UTC, the same slots the GitHub schedules use. Each cron maps to a workflow in WORKFLOW_BY_CRON.
-crons = ["17 */2 * * *", "5 8 * * 1"]
+crons = ["17 */2 * * *", "5 8 * * MON"]

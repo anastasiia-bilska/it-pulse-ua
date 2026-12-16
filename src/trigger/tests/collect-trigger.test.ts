@@ -39,7 +39,7 @@ test('a refused dispatch fails the invocation instead of passing silently', asyn
 });
 
 test('the Monday cron starts the digest, the 2-hour cron the collector', () => {
-  assert.equal(workflowFor('5 8 * * 1'), 'digest.yml');
+  assert.equal(workflowFor('5 8 * * MON'), 'digest.yml');
   assert.equal(workflowFor('17 */2 * * *'), 'collect.yml');
 });
 
